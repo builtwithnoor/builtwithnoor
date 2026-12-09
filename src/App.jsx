@@ -1179,7 +1179,7 @@ function HomeView({ navigateTo, services, portfolio, pricingConfig, testimonials
                 </span>
               </div>
 
-              <h1 className="gsap-hero-stagger font-editorial text-5xl sm:text-6xl lg:text-[74px] xl:text-[82px] leading-[0.95] tracking-[-0.02em] text-[#F5F3EF]">
+               className="gsap-hero-stagger font-editorial text-5xl sm:text-6xl lg:text-[74px] xl:text-[82px] leading-[0.95] tracking-[-0.02em] text-[#F5F3EF]">
                 WE BUILD DIGITAL EXPERIENCES THAT MOVE BUSINESSES FORWARD.
               </h1>
 
@@ -1873,7 +1873,7 @@ function ProjectConfiguratorView({ pricingConfig, recordInquiry, showToast, navi
         <span className="text-xs uppercase tracking-[0.22em] text-[#C6A77D] block mb-3">
           Guided Studio Onboarding
         </span>
-        <h1 className="font-editorial text-4xl sm:text-6xl text-[#F5F3EF]">
+         className="font-editorial text-4xl sm:text-6xl text-[#F5F3EF]">
           START A PROJECT
         </h1>
       </div>
@@ -2183,7 +2183,7 @@ function BookACallView({ navigateTo }) {
         <span className="text-xs uppercase tracking-[0.22em] text-[#C6A77D] block mb-4">
           Discovery Consultation
         </span>
-        <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-[#F5F3EF] mb-6">
+         className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-[#F5F3EF] mb-6">
           LET'S TALK ABOUT YOUR NEXT PROJECT.
         </h1>
         <p className="text-lg sm:text-xl text-[#A09D98] font-light leading-relaxed">
@@ -2282,7 +2282,7 @@ function ServicesOverviewView({ services, navigateTo }) {
         <span className="text-xs uppercase tracking-[0.22em] text-[#C6A77D] block mb-4">
           Studio Capabilities
         </span>
-        <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-[#F5F3EF] mb-6">
+         className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-[#F5F3EF] mb-6">
           DESIGN & ENGINEERING SERVICES
         </h1>
         <p className="text-lg text-[#A09D98] leading-relaxed">
@@ -2368,7 +2368,7 @@ function ServiceDetailView({ service, allServices, portfolio, navigateTo }) {
           <span className="font-mono-code text-xs uppercase tracking-[0.2em] text-[#C6A77D]">
             SERVICE {service.number}
           </span>
-          <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-[#F5F3EF]">
+           className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-[#F5F3EF]">
             {service.title}
           </h1>
           <p className="text-lg sm:text-xl text-[#A09D98] leading-relaxed font-light">
