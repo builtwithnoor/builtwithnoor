@@ -41,7 +41,7 @@ async function sendInquiryToResend(payload) {
 }
 
 // ============================================================================
-// INITIAL CONTENT & CONFIGURABLE PRICING RULES (ADMIN EDITABLE)
+// INITIAL CONTENT & CONFIGURABLE PRICING RULES
 // ============================================================================
 const INITIAL_SERVICES = [
   {
@@ -277,7 +277,7 @@ const INITIAL_PRICING_CONFIG = {
     "CMS": 550,
     "Advanced functionality": 1200
   },
-  rangeSpread: 0.18 // +/- 18% range
+  rangeSpread: 0.18
 };
 
 const INITIAL_MAINTENANCE_PACKAGES = [
@@ -343,7 +343,6 @@ const INITIAL_MAINTENANCE_PACKAGES = [
   }
 ];
 
-
 // ============================================================================
 // THREE.JS INTERACTIVE ARCHITECTURAL MONOLITH (HERO CENTERPIECE)
 // ============================================================================
@@ -380,7 +379,6 @@ const HeroThreeCanvas = () => {
       group = new THREE.Group();
       scene.add(group);
 
-      // Lighting - Warm Champagne Gold & Crisp Studio Rim Light
       const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);
       scene.add(ambientLight);
 
@@ -392,7 +390,6 @@ const HeroThreeCanvas = () => {
       coolRim.position.set(-4, -3, 3);
       scene.add(coolRim);
 
-      // Core Architectural Sculpted Icosahedron
       const coreGeo = new THREE.IcosahedronGeometry(1.45, 1);
       const coreMat = new THREE.MeshStandardMaterial({
         color: 0x141414,
@@ -403,7 +400,6 @@ const HeroThreeCanvas = () => {
       coreMesh = new THREE.Mesh(coreGeo, coreMat);
       group.add(coreMesh);
 
-      // Outer Precision Champagne Gold Wireframe Lattice
       const wireGeo = new THREE.IcosahedronGeometry(1.78, 1);
       const wireMat = new THREE.MeshBasicMaterial({
         color: 0xC6A77D,
@@ -414,7 +410,6 @@ const HeroThreeCanvas = () => {
       wireframeMesh = new THREE.Mesh(wireGeo, wireMat);
       group.add(wireframeMesh);
 
-      // Orbital Precision Ring
       const ringGeo = new THREE.TorusGeometry(2.35, 0.012, 16, 120);
       const ringMat = new THREE.MeshBasicMaterial({
         color: 0xC6A77D,
@@ -426,7 +421,6 @@ const HeroThreeCanvas = () => {
       ringMesh.rotation.y = Math.PI / 6;
       group.add(ringMesh);
 
-      // Subtle Dust Motes
       const particleCount = 65;
       const posArray = new Float32Array(particleCount * 3);
       for (let i = 0; i < particleCount * 3; i++) {
@@ -586,12 +580,11 @@ const MagneticButton = ({ children, onClick, variant = "primary", className = ""
 };
 
 // ============================================================================
-// CUSTOM ARCHITECTURAL PORTFOLIO ARTWORK (BESPOKE SVG & EDITORIAL MOCKUPS)
+// CUSTOM ARCHITECTURAL PORTFOLIO ARTWORK
 // ============================================================================
 const ProjectVisualFrame = ({ project, compact = false }) => {
   return (
     <div className={`relative w-full ${compact ? 'aspect-[16/10]' : 'aspect-[16/9]'} bg-[#101010] border border-white/10 overflow-hidden group rounded-xl`}>
-      {/* Subtle Architectural Grid Backdrop */}
       <div 
         className="absolute inset-0 opacity-20 transition-transform duration-700 group-hover:scale-105"
         style={{
@@ -600,9 +593,7 @@ const ProjectVisualFrame = ({ project, compact = false }) => {
         }}
       />
 
-      {/* Simulated Browser Window Frame */}
       <div className="absolute inset-4 sm:inset-8 bg-[#080808] border border-white/15 rounded-lg shadow-2xl flex flex-col overflow-hidden transition-transform duration-700 ease-out group-hover:-translate-y-1">
-        {/* Top Browser Bar */}
         <div className="h-8 sm:h-9 px-4 border-b border-white/10 flex items-center justify-between bg-[#121212]">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
@@ -617,7 +608,6 @@ const ProjectVisualFrame = ({ project, compact = false }) => {
           </span>
         </div>
 
-        {/* Custom Art-Directed Preview Content per Project */}
         <div className="flex-1 p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
           <div 
             className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full blur-3xl opacity-20 pointer-events-none"
@@ -637,7 +627,6 @@ const ProjectVisualFrame = ({ project, compact = false }) => {
             </span>
           </div>
 
-          {/* Architectural Wireframe Layout Elements */}
           <div className="grid grid-cols-12 gap-3 sm:gap-4 mt-6 items-end">
             <div className="col-span-7 space-y-2.5">
               <div className="h-2 w-24 bg-[#C6A77D]/60 rounded-full" />
@@ -671,20 +660,17 @@ const ProjectVisualFrame = ({ project, compact = false }) => {
 // MAIN APPLICATION COMPONENT
 // ============================================================================
 export default function App() {
-  // Navigation & Routing State
   const [route, setRoute] = useState({ page: 'home', param: null });
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
-  // Studio Dynamic Content State
   const services = INITIAL_SERVICES;
   const portfolio = INITIAL_PORTFOLIO;
   const pricingConfig = INITIAL_PRICING_CONFIG;
   const maintenancePackages = INITIAL_MAINTENANCE_PACKAGES;
-  const testimonials = []; // Strictly empty by default: never fabricate testimonials
+  const testimonials = [];
 
-  // CRM / Inquiry state (used by contact & configurator forms)
   const [inquiries, setInquiries] = useState([
     {
       id: "INQ-1041",
@@ -702,20 +688,17 @@ export default function App() {
     }
   ]);
 
-  // Toast Helper
   const showToast = (message, type = 'success') => {
     setToast({ message, type });
     setTimeout(() => setToast(null), 4500);
   };
 
-  // Navigate Helper
   const navigateTo = (page, param = null) => {
     setRoute({ page, param });
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Scroll Listener for Sticky Transparent-to-Solid Header
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 36);
@@ -724,7 +707,6 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Load Google Fonts & GSAP Dynamically + Run Entrance Animations
   useEffect(() => {
     if (!document.getElementById('bwn-fonts')) {
       const link = document.createElement('link');
@@ -795,7 +777,6 @@ export default function App() {
     };
   }, [route.page, route.param]);
 
-  // Keyboard Escape handler for Mobile Menu
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && mobileMenuOpen) {
@@ -806,7 +787,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
-  // Add new inquiry helper
   const recordInquiry = (newInq) => {
     const entry = {
       id: `INQ-${Math.floor(1050 + Math.random() * 8900)}`,
@@ -848,7 +828,6 @@ export default function App() {
         }
       `}</style>
 
-      {/* Toast Notification Banner */}
       {toast && (
         <div 
           role="status" 
@@ -867,7 +846,6 @@ export default function App() {
         </div>
       )}
 
-      {/* HEADER & NAVIGATION */}
       <header 
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           isScrolled || route.page !== 'home'
@@ -931,7 +909,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div 
           role="dialog" 
@@ -983,7 +960,6 @@ export default function App() {
         </div>
       )}
 
-      {/* MAIN ROUTE VIEWPORT */}
       <main className="flex-1">
         {route.page === 'home' && (
           <HomeView 
@@ -1065,7 +1041,6 @@ export default function App() {
         )}
       </main>
 
-      {/* OVERSIZED ARCHITECTURAL FOOTER */}
       <footer className="bg-[#080808] border-t border-white/12 pt-20 pb-12 mt-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10 items-end">
@@ -1188,7 +1163,6 @@ export default function App() {
 function HomeView({ navigateTo, services, portfolio, pricingConfig, testimonials, recordInquiry, showToast }) {
   return (
     <div>
-      {/* 1. CINEMATIC HERO SECTION */}
       <section className="relative min-h-screen pt-28 pb-16 lg:pt-36 lg:pb-24 flex flex-col justify-between border-b border-white/10 overflow-hidden">
         <div 
           className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full blur-[150px] opacity-[0.09] pointer-events-none"
@@ -1245,7 +1219,6 @@ function HomeView({ navigateTo, services, portfolio, pricingConfig, testimonials
         </div>
       </section>
 
-      {/* 2. EDITORIAL VALUE PROPOSITION SECTION */}
       <section id="value-proposition" className="py-24 lg:py-36 border-b border-white/10 bg-[#080808]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -1291,7 +1264,6 @@ function HomeView({ navigateTo, services, portfolio, pricingConfig, testimonials
         </div>
       </section>
 
-      {/* 3. SERVICES SECTION */}
       <section className="py-24 lg:py-36 border-b border-white/10 bg-[#101010]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 gsap-reveal">
@@ -1345,7 +1317,6 @@ function HomeView({ navigateTo, services, portfolio, pricingConfig, testimonials
         </div>
       </section>
 
-      {/* 4. SELECTED WORK / PORTFOLIO SECTION */}
       <section className="py-24 lg:py-36 border-b border-white/10 bg-[#080808]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 gsap-reveal">
@@ -1420,7 +1391,6 @@ function HomeView({ navigateTo, services, portfolio, pricingConfig, testimonials
         </div>
       </section>
 
-      {/* 5. INTERACTIVE PROJECT PRICING ESTIMATOR */}
       <section id="estimator" className="py-24 lg:py-36 border-b border-white/10 bg-[#101010]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <PricingEstimatorWidget 
@@ -1432,7 +1402,6 @@ function HomeView({ navigateTo, services, portfolio, pricingConfig, testimonials
         </div>
       </section>
 
-      {/* 6. STUDIO PHILOSOPHY PREVIEW */}
       <section className="py-24 lg:py-36 border-b border-white/10 bg-[#080808]">
         <div className="max-w-5xl mx-auto px-6 lg:px-10 text-center space-y-8 gsap-reveal">
           <span className="text-xs uppercase tracking-[0.22em] text-[#C6A77D]">
@@ -1457,7 +1426,6 @@ function HomeView({ navigateTo, services, portfolio, pricingConfig, testimonials
         </div>
       </section>
 
-      {/* 7. TESTIMONIALS SECTION */}
       {testimonials.length > 0 && (
         <section className="py-24 lg:py-32 border-b border-white/10 bg-[#101010]">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
@@ -3127,6 +3095,3 @@ function LegalView({ type, navigateTo }) {
     </div>
   );
 }
-```[cite: 9]
-
-Commit this to **`src/App.jsx`** on GitHub and let Vercel redeploy—your full original design stays intact while every inquiry form sends through Resend (`POST /api/contact`)[cite: 9].
