@@ -1179,10 +1179,10 @@ function HomeView({ navigateTo, services, portfolio, pricingConfig, testimonials
                 </span>
               </div>
 
-               className="gsap-hero-stagger font-editorial text-5xl sm:text-6xl lg:text-[74px] xl:text-[82px] leading-[0.95] tracking-[-0.02em] text-[#F5F3EF]">
+                             <h1 className="gsap-hero-stagger font-editorial text-5xl sm:text-6xl lg:text-[74px] xl:text-[82px] leading-[0.95] tracking-[-0.02em] text-[#F5F3EF]">
                 WE BUILD DIGITAL EXPERIENCES THAT MOVE BUSINESSES FORWARD.
               </h1>
-
+              
               <p className="gsap-hero-stagger text-base sm:text-lg lg:text-xl text-[#A09D98] max-w-xl leading-relaxed font-light">
                 Strategy, design and development for businesses ready to stand out.
               </p>
