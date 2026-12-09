@@ -23,7 +23,7 @@ const CONFIG = {
   calBookingUrl: "https://cal.com/buildwithnoor/book-a-meeting",
   contactEmail: "builtwithnoor@gmail.com",
   whatsappUrl: "https://wa.me/message",
-  contactEndpoint: "/.netlify/functions/contact"
+  contactEndpoint: "/api/contact"
 };
 
 // ============================================================================
@@ -671,7 +671,7 @@ export default function App() {
     } catch (err) {
       const msg =
         err.message && err.message.includes('404')
-          ? 'Form endpoint (/.netlify/functions/contact) was not found. Make sure the Netlify function is deployed.'
+          ? 'Form endpoint () was not found. Make sure the Netlify function is deployed.'
           : err.message || 'Could not send your message. Please try again.';
       setSubmitStatus({ type: 'error', text: msg });
       showToast(msg, 'error');
