@@ -2183,7 +2183,7 @@ function BookACallView({ navigateTo }) {
         <span className="text-xs uppercase tracking-[0.22em] text-[#C6A77D] block mb-4">
           Discovery Consultation
         </span>
-         className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-[#F5F3EF] mb-6">
+          <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-[#F5F3EF] mb-6">
           LET'S TALK ABOUT YOUR NEXT PROJECT.
         </h1>
         <p className="text-lg sm:text-xl text-[#A09D98] font-light leading-relaxed">
