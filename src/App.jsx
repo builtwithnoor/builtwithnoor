@@ -1873,7 +1873,7 @@ function ProjectConfiguratorView({ pricingConfig, recordInquiry, showToast, navi
         <span className="text-xs uppercase tracking-[0.22em] text-[#C6A77D] block mb-3">
           Guided Studio Onboarding
         </span>
-         className="font-editorial text-4xl sm:text-6xl text-[#F5F3EF]">
+        <h1 className="font-editorial text-4xl sm:text-6xl text-[#F5F3EF]">
           START A PROJECT
         </h1>
       </div>
