@@ -2282,7 +2282,7 @@ function ServicesOverviewView({ services, navigateTo }) {
         <span className="text-xs uppercase tracking-[0.22em] text-[#C6A77D] block mb-4">
           Studio Capabilities
         </span>
-         className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-[#F5F3EF] mb-6">
+         <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-[#F5F3EF] mb-6">
           DESIGN & ENGINEERING SERVICES
         </h1>
         <p className="text-lg text-[#A09D98] leading-relaxed">
